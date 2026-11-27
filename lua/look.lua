@@ -3,8 +3,8 @@
 
 hl.config({
   general = {
-    gaps_in          = 3,
-    gaps_out         = 1,
+    gaps_in          = 2,
+    gaps_out         = 2,
     -- Borders only show in gamemode and powersave (lua/util.lua). Otherwise the
     -- glow marks the focused window.
     border_size      = 0,
