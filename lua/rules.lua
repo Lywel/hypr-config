@@ -163,6 +163,14 @@ rule({
   float = true,
 })
 
+-- yofi's surface covers the whole screen: ignore_alpha keeps the blur to its panel.
+hl.layer_rule({
+  name = "blur-yofi",
+  match = { namespace = "^yofi$" },
+  blur = true,
+  ignore_alpha = 0.5,
+})
+
 -- Steam Proton overlay: kill all decorations.
 rule({
   name = "Steam Proton",

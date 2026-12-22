@@ -7,7 +7,7 @@ M.mainMod      = "SUPER"
 M.launch       = "uwsm-app --"
 M.terminal     = "alacritty"
 M.file_manager = "nemo"
-M.menu         = M.launch .. " $(tofi-drun)"
+M.menu         = M.launch .. " yofi apps"
 M.browser      = "helium-browser"
 M.lock         = "loginctl lock-session"
 

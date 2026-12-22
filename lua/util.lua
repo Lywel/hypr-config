@@ -8,6 +8,7 @@ local powersave_active = false
 
 local GAMEMODE_LOOK = {
   animations = { enabled = false },
+  misc = { on_focus_under_fullscreen = 0 },
   decoration = {
     rounding = 0,
     blur = { enabled = false },
@@ -18,7 +19,7 @@ local GAMEMODE_LOOK = {
   general = {
     gaps_in = 0,
     gaps_out = 0,
-    border_size = 0,
+    border_size = 2,
   },
 }
 
@@ -53,10 +54,13 @@ local function notify(text)
   hl.notification.create({ text = text, timeout = 2000 })
 end
 
----Toggles gamemode. Turning it on strips effects and gaps and opens cartridges.
+---Toggles gamemode. Turning it on strips effects and gaps, switches tuned to
+---balanced and opens cartridges.
 function M.toggle_gamemode()
   gamemode_active = not gamemode_active
   apply_look()
+  local battery_profile = powersave_active and "extreme-lowpower" or "balanced-battery"
+  hl.exec_cmd("tuned-adm profile " .. (gamemode_active and "balanced" or battery_profile))
   if gamemode_active then hl.exec_cmd("cartridges") end
   notify(gamemode_active and "Gamemode ON" or "Gamemode OFF")
 end

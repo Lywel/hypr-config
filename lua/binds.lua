@@ -62,7 +62,7 @@ map({
 map({
   { mod .. " + M",        app("/home/maxime/worktrees/github.com/Lywel/hyprandr/build/hyprrandr"), nil, "Hyprrandr" },
   { mod .. " + E",        app(A.file_manager),                                                     nil, "File manager" },
-  { mod .. " + SPACE",    exec(A.menu),                                                            nil, "App menu (tofi)" },
+  { mod .. " + SPACE",    exec(A.menu),                                                            nil, "App menu" },
   { mod .. " + RETURN",   app(A.terminal),                                                         nil, "Terminal" },
   { mod_A .. " + RETURN", app(A.browser),                                                          nil, "Browser" },
 
@@ -95,7 +95,7 @@ map({
     hl.exec_cmd("tuned-adm profile balanced-battery")
     util.set_powersave(false)
   end, nil, "Tuned: balanced" },
-  { mod .. " + CTRL + SHIFT + P", exec("tuned-adm profile throughput-performance"),                                       nil, "Tuned: performance" },
+  { mod .. " + CTRL + SHIFT + P", exec("tuned-adm profile balanced"),                                                     nil, "Tuned: gaming" },
 
   { mod .. " + G",                function() util.toggle_gamemode() end,                                                  nil, "Toggle gamemode" },
   { mod_S .. " + Print",          exec("~/.config/hypr/scripts/screen-record.sh"),                                        nil, "Screen record" },
